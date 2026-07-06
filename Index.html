@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es-PY">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dimentoy — Pokébolas impresas y pintadas a mano</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --bg:#17140f;
+  --bg-panel:#211c14;
+  --card:#e4dcc5;
+  --ink:#f3eee1;
+  --ink-dim:#c9c0a9;
+  --amber:#f0a400;
+  --crimson:#c1272d;
+  --olive:#6f7a3d;
+  --line: rgba(243,238,225,0.14);
+  --radius: 18px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',sans-serif;
+  line-height:1.5;
+  overflow-x:hidden;
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+}
+
+a{color:inherit;text-decoration:none;}
+img{max-width:100%;display:block;}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+.mono{font-family:'JetBrains Mono',monospace;}
+
+/* ---------- NAV ---------- */
+header{
+  position:sticky; top:0; z-index:50;
+  background:rgba(23,20,15,0.86);
+  backdrop-filter: blur(10px);
+  border-bottom:1px solid var(--line);
+}
+nav{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px 28px; max-width:1120px; margin:0 auto;
+}
+.logo{
+  font-family:'Fraunces',serif; font-weight:900; font-size:22px;
+  letter-spacing:0.5px; display:flex; align-items:center; gap:10px;
+}
+.logo .dot{width:11px;height:11px;border-radius:50%;background:var(--amber);
+  box-shadow:0 0 0 3px rgba(240,164,0,0.18);}
+.navlinks{display:flex; gap:28px; font-size:14px; color:var(--ink-dim);}
+.navlinks a:hover{color:var(--amber);}
+.ig-btn{
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--amber); color:#17140f; font-weight:600; font-size:14px;
+  padding:9px 16px; border-radius:999px; transition:transform .15s ease, background .15s ease;
+}
+.ig-btn:hover{transform:translateY(-1px); background:#ffb61f;}
+@media (max-width:720px){ .navlinks{display:none;} }
+
+/* ---------- HERO ---------- */
+.hero{
+  padding:76px 0 40px;
+  display:grid; grid-template-columns: 1.1fr 0.9fr; gap:48px; align-items:center;
+}
+@media (max-width:860px){ .hero{grid-template-columns:1fr; padding-top:48px;} }
+
+.eyebrow{
+  font-family:'JetBrains Mono',monospace; font-size:12.5px; letter-spacing:2px;
+  color:var(--amber); text-transform:uppercase; margin-bottom:18px; display:flex; gap:10px; align-items:center;
+}
+.eyebrow::before{content:'';width:26px;height:1px;background:var(--amber);display:inline-block;}
+
+h1{
+  font-family:'Fraunces',serif; font-weight:700; font-size:clamp(38px,5.4vw,64px);
+  line-height:1.03; letter-spacing:-0.5px; margin-bottom:22px;
+}
+h1 em{font-style:italic; font-weight:400; color:var(--amber);}
+
+.hero p.lead{
+  font-size:17px; color:var(--ink-dim); max-width:46ch; margin-bottom:32px;
+}
+.cta-row{display:flex; gap:14px; flex-wrap:wrap;}
+.btn{
+  padding:14px 26px; border-radius:999px; font-weight:600; font-size:15px;
+  display:inline-flex; align-items:center; gap:8px; transition:transform .15s ease, opacity .15s ease;
+}
+.btn:hover{transform:translateY(-2px);}
+.btn-primary{background:var(--crimson); color:var(--ink);}
+.btn-ghost{border:1px solid var(--line); color:var(--ink);}
+.btn-ghost:hover{border-color:var(--amber); color:var(--amber);}
+
+/* signature print visual */
+.print-stage{
+  position:relative; aspect-ratio:1/1; max-width:420px; margin:0 auto;
+  display:flex; align-items:center; justify-content:center;
+}
+.print-stage svg{width:100%; height:100%;}
+.build-plate{
+  position:absolute; bottom:6%; left:10%; right:10%; height:2px; background:var(--line);
+}
+#ballFill{
+  animation: printLoop 4.4s ease-in-out infinite;
+}
+@keyframes printLoop{
+  0%{ clip-path: inset(100% 0 0 0); }
+  45%{ clip-path: inset(0% 0 0 0); }
+  55%{ clip-path: inset(0% 0 0 0); }
+  100%{ clip-path: inset(100% 0 0 0); }
+}
+.nozzle{
+  animation: nozzleLoop 4.4s ease-in-out infinite;
+}
+@keyframes nozzleLoop{
+  0%{ transform: translateY(148px); }
+  45%{ transform: translateY(-4px); }
+  55%{ transform: translateY(-4px); }
+  100%{ transform: translateY(148px); }
+}
+
+/* ---------- POPULAR PRODUCTS MARQUEE ---------- */
+.popular{padding:56px 0 12px;}
+.popular .section-head{margin-bottom:32px;}
+.marquee{
+  overflow:hidden; position:relative; width:100%;
+}
+.marquee::before, .marquee::after{
+  content:''; position:absolute; top:0; bottom:0; width:80px; z-index:2; pointer-events:none;
+}
+.marquee::before{ left:0; background:linear-gradient(90deg, var(--bg), transparent); }
+.marquee::after{ right:0; background:linear-gradient(270deg, var(--bg), transparent); }
+.marquee-track{
+  display:flex; gap:18px; width:max-content;
+  animation: scrollX 26s linear infinite;
+  will-change: transform;
+}
+.marquee:hover .marquee-track{ animation-play-state: paused; }
+@keyframes scrollX{
+  from{ transform:translateX(0); }
+  to{ transform:translateX(-50%); }
+}
+.mq-card{
+  width:200px; height:246px; flex:0 0 200px; border-radius:14px; overflow:hidden;
+  background:var(--card); color:#1c1710;
+}
+.mq-art{width:200px; height:200px; display:flex; align-items:center; justify-content:center;}
+.mq-art svg{width:60%; height:60%;}
+.mq-label{padding:10px 14px 14px; font-size:13px; font-weight:600; font-family:'Fraunces',serif;}
+
+/* ---------- SECTION HEADS ---------- */
+.section{padding:88px 0;}
+.section-head{max-width:640px; margin-bottom:52px;}
+.section-head .eyebrow{margin-bottom:14px;}
+.section-head h2{
+  font-family:'Fraunces',serif; font-weight:700; font-size:clamp(28px,3.4vw,40px); letter-spacing:-0.3px; margin-bottom:14px;
+}
+.section-head p{color:var(--ink-dim); font-size:16px; max-width:52ch;}
+
+/* ---------- ABOUT / PROCESS ---------- */
+.about{background:var(--bg-panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+.process{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:0;
+  border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+}
+@media (max-width:760px){ .process{grid-template-columns:1fr;} }
+.step{
+  padding:32px 28px; border-right:1px solid var(--line);
+  position:relative;
+}
+.step:last-child{border-right:none;}
+.step .stage{
+  font-family:'JetBrains Mono',monospace; color:var(--amber); font-size:12px; letter-spacing:1.5px;
+  text-transform:uppercase; margin-bottom:14px; display:block;
+}
+.step h3{font-family:'Fraunces',serif; font-size:21px; font-weight:600; margin-bottom:10px;}
+.step p{color:var(--ink-dim); font-size:14.5px;}
+
+/* ---------- ABOUT LAYOUT ---------- */
+.about-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:44px; align-items:center; margin-bottom:52px;}
+@media (max-width:820px){ .about-grid{grid-template-columns:1fr;} }
+.about-img{
+  aspect-ratio:4/3; border-radius:var(--radius); overflow:hidden;
+  border:1px solid var(--line);
+}
+.about-img svg{width:100%; height:100%; display:block;}
+.about-copy p{color:var(--ink-dim); font-size:16px; margin-bottom:16px; max-width:52ch;}
+.about-copy p:last-child{margin-bottom:0;}
+
+/* ---------- FAQ ---------- */
+.faq{display:flex; flex-direction:column; gap:12px; max-width:760px;}
+.faq details{
+  border:1px solid var(--line); border-radius:14px; padding:20px 22px; background:var(--bg-panel);
+}
+.faq summary{
+  cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between;
+  font-family:'Fraunces',serif; font-weight:600; font-size:16.5px; gap:16px;
+}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary .plus{
+  font-family:'JetBrains Mono',monospace; color:var(--amber); font-size:18px; flex:0 0 auto;
+  transition:transform .2s ease;
+}
+.faq details[open] summary .plus{transform:rotate(45deg);}
+.faq p{color:var(--ink-dim); font-size:14.5px; margin-top:14px; max-width:60ch;}
+
+/* ---------- CATALOG ---------- */
+.cat-grid{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:22px;
+}
+@media (max-width:920px){ .cat-grid{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:560px){ .cat-grid{grid-template-columns:1fr;} }
+
+.card{
+  background:var(--card); color:#1c1710; border-radius:var(--radius);
+  overflow:hidden; display:flex; flex-direction:column; cursor:pointer;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.card:hover{transform:translateY(-5px); box-shadow:0 18px 30px -14px rgba(0,0,0,0.5);}
+.card-art{
+  aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;
+  position:relative;
+}
+.card-art svg{width:62%; height:62%;}
+.tag{
+  position:absolute; top:12px; left:12px; font-family:'JetBrains Mono',monospace;
+  font-size:10.5px; background:rgba(28,23,16,0.8); color:var(--ink);
+  padding:4px 9px; border-radius:999px; letter-spacing:0.5px;
+}
+.card-body{padding:18px 20px 22px; border-top:1px solid rgba(28,23,16,0.12); flex:1; display:flex; flex-direction:column;}
+.card-body h3{font-family:'Fraunces',serif; font-weight:600; font-size:19px; margin-bottom:6px;}
+.card-body .desc{font-size:13px; color:#5a5238; margin-bottom:16px; flex:1;}
+.card-foot{display:flex; align-items:center; justify-content:space-between;}
+.price{font-family:'JetBrains Mono',monospace; font-weight:600; font-size:15px;}
+.order-link{
+  font-size:12.5px; font-weight:600; color:var(--crimson); display:flex; align-items:center; gap:4px;
+}
+.order-link:hover{text-decoration:underline;}
+
+.cat-note{
+  margin-top:28px; font-size:13.5px; color:var(--ink-dim); border-left:2px solid var(--amber);
+  padding-left:14px;
+}
+
+/* ---------- HOW TO ORDER ---------- */
+.order-steps{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:22px; counter-reset:step;
+}
+@media (max-width:860px){ .order-steps{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:520px){ .order-steps{grid-template-columns:1fr;} }
+.order-step{
+  border:1px solid var(--line); border-radius:14px; padding:22px 20px;
+  counter-increment:step;
+}
+.order-step::before{
+  content: counter(step);
+  font-family:'JetBrains Mono',monospace; color:var(--amber); font-size:13px;
+  display:inline-block; width:28px; height:28px; border:1px solid var(--amber);
+  border-radius:50%; text-align:center; line-height:26px; margin-bottom:14px;
+}
+.order-step h4{font-size:15.5px; font-weight:600; margin-bottom:6px;}
+.order-step p{font-size:13.5px; color:var(--ink-dim);}
+
+/* ---------- CTA STRIP ---------- */
+.cta-strip{
+  background:linear-gradient(135deg, var(--crimson), #8f1c21);
+  border-radius:24px; padding:48px 44px; display:flex; align-items:center; justify-content:space-between;
+  gap:24px; flex-wrap:wrap;
+}
+.cta-strip h2{font-family:'Fraunces',serif; font-size:clamp(24px,3vw,32px); font-weight:700; max-width:26ch;}
+.cta-strip .btn-primary{background:var(--ink); color:var(--bg);}
+.cta-strip .btn-primary:hover{background:#fff;}
+
+/* ---------- FOOTER ---------- */
+footer{border-top:1px solid var(--line); padding:52px 0 34px;}
+.foot-grid{display:grid; grid-template-columns:1.2fr 0.9fr 0.9fr 0.9fr; gap:32px; margin-bottom:40px;}
+@media (max-width:920px){ .foot-grid{grid-template-columns:1fr 1fr; gap:28px;} }
+@media (max-width:520px){ .foot-grid{grid-template-columns:1fr;} }
+.foot-grid h4{font-size:12.5px; letter-spacing:1.5px; text-transform:uppercase; color:var(--ink-dim); margin-bottom:14px; font-family:'JetBrains Mono',monospace;}
+.foot-grid p, .foot-grid a{font-size:14px; color:var(--ink-dim); display:block; margin-bottom:8px;}
+.foot-grid a:hover{color:var(--amber);}
+.pay-list{display:flex; flex-wrap:wrap; gap:8px; margin-top:2px;}
+.pay-pill{
+  font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--ink-dim);
+  border:1px solid var(--line); border-radius:999px; padding:5px 11px;
+}
+.foot-bottom{
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+  padding-top:24px; border-top:1px solid var(--line); font-size:12.5px; color:var(--ink-dim);
+  font-family:'JetBrains Mono',monospace;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo"><span class="dot"></span>DIMENTOY</div>
+    <div class="navlinks">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#proceso">Cómo se hace</a>
+      <a href="#pedir">Cómo pedir</a>
+      <a href="#faq">Preguntas</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <a class="ig-btn" href="https://www.instagram.com/dimentoy/" target="_blank" rel="noopener">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>
+      @dimentoy
+    </a>
+  </nav>
+</header>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <section class="wrap hero">
+    <div>
+      <div class="eyebrow">Impresión 3D · Areguá, Paraguay</div>
+      <h1>Tu <span data-product="singularCap">Pokébola</span>,<br><em>impresa y pintada</em><br>a mano.</h1>
+      <p class="lead">Figuras coleccionables inspiradas en Pokémon, diseñadas capa por capa e impresas bajo pedido. Cada pieza se lija y pinta a mano antes de salir del taller.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#catalogo">Ver catálogo</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/dimentoy/" target="_blank" rel="noopener">Pedir por Instagram →</a>
+      </div>
+    </div>
+
+    <div class="print-stage">
+      <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="ballClip"><circle cx="150" cy="120" r="88"/></clipPath>
+        </defs>
+        <!-- shadow -->
+        <ellipse cx="150" cy="252" rx="92" ry="12" fill="#000" opacity="0.35"/>
+        <!-- outline sphere -->
+        <circle cx="150" cy="120" r="88" fill="none" stroke="#3a3325" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <!-- filled build-up -->
+        <g id="ballFill" clip-path="url(#ballClip)">
+          <rect x="62" y="32" width="176" height="176" fill="#f0a400"/>
+          <rect x="62" y="112" width="176" height="16" fill="#17140f"/>
+          <circle cx="150" cy="120" r="26" fill="#f3eee1" stroke="#17140f" stroke-width="6"/>
+          <circle cx="150" cy="120" r="11" fill="#c1272d"/>
+        </g>
+        <!-- print head -->
+        <g class="nozzle">
+          <rect x="138" y="-16" width="24" height="30" rx="3" fill="#c1272d"/>
+          <polygon points="146,14 154,14 150,24" fill="#c1272d"/>
+        </g>
+        <line class="build-plate" x1="0" y1="0" x2="0" y2="0"/>
+        <line x1="40" y1="216" x2="260" y2="216" stroke="#4a4230" stroke-width="2"/>
+      </svg>
+      <div class="build-plate"></div>
+    </div>
+  </section>
+
+  <!-- ================= PRODUCTOS POPULARES ================= -->
+  <section class="popular">
+    <div class="wrap section-head">
+      <div class="eyebrow">Los más pedidos</div>
+      <h2>Productos populares</h2>
+    </div>
+    <div class="marquee">
+      <div class="marquee-track" id="marqueeTrack">
+        <!-- se duplica por JS para el loop -->
+        <div class="mq-card"><div class="mq-art" style="background:#f0a400;"><svg viewBox="0 0 100 100"><circle cx="50" cy="42" r="34" fill="#fff9ec"/><rect x="16" y="34" width="68" height="10" fill="#17140f"/><circle cx="50" cy="42" r="12" fill="#fff9ec" stroke="#17140f" stroke-width="4"/><circle cx="50" cy="42" r="4.5" fill="#c1272d"/><path d="M50 8 L58 34 L50 34 Z" fill="#17140f"/></svg></div><div class="mq-label">#025 Ratón Eléctrico</div></div>
+
+        <div class="mq-card"><div class="mq-art" style="background:#e46a2e;"><svg viewBox="0 0 100 100"><circle cx="50" cy="42" r="34" fill="#fff2e6"/><rect x="16" y="34" width="68" height="10" fill="#17140f"/><circle cx="50" cy="42" r="12" fill="#fff2e6" stroke="#17140f" stroke-width="4"/><circle cx="50" cy="42" r="4.5" fill="#c1272d"/><path d="M50 6 C58 20 60 30 50 34 C40 30 42 20 50 6 Z" fill="#17140f"/></svg></div><div class="mq-label">#004 Lagartija de Fuego</div></div>
+
+        <div class="mq-card"><div class="mq-art" style="background:#3f7fb5;"><svg viewBox="0 0 100 100"><circle cx="50" cy="42" r="34" fill="#eaf5ff"/><rect x="16" y="34" width="68" height="10" fill="#17140f"/><circle cx="50" cy="42" r="12" fill="#eaf5ff" stroke="#17140f" stroke-width="4"/><circle cx="50" cy="42" r="4.5" fill="#c1272d"/><circle cx="34" cy="16" r="7" fill="#17140f"/><circle cx="66" cy="16" r="7" fill="#17140f"/></svg></div><div class="mq-label">#007 Tortuga de Agua</div></div>
+
+        <div class="mq-card"><div class="mq-art" style="background:#6f7a3d;"><svg viewBox="0 0 100 100"><circle cx="50" cy="42" r="34" fill="#f2f6e6"/><rect x="16" y="34" width="68" height="10" fill="#17140f"/><circle cx="50" cy="42" r="12" fill="#f2f6e6" stroke="#17140f" stroke-width="4"/><circle cx="50" cy="42" r="4.5" fill="#c1272d"/><ellipse cx="50" cy="10" rx="14" ry="7" fill="#17140f"/></svg></div><div class="mq-label">#001 Semilla de Planta</div></div>
+
+        <div class="mq-card"><div class="mq-art" style="background:#c1272d;"><svg viewBox="0 0 100 100"><circle cx="50" cy="42" r="34" fill="#fdf3e4"/><rect x="16" y="34" width="68" height="10" fill="#17140f"/><circle cx="50" cy="42" r="12" fill="#fdf3e4" stroke="#17140f" stroke-width="4"/><circle cx="50" cy="42" r="4.5" fill="#c1272d"/></svg></div><div class="mq-label">Clásica Lisa</div></div>
+
+        <div class="mq-card"><div class="mq-art" style="background:#2b2620;"><svg viewBox="0 0 100 100"><circle cx="50" cy="42" r="34" fill="#111827"/><rect x="16" y="34" width="68" height="10" fill="#f0a400"/><circle cx="50" cy="42" r="12" fill="#111827" stroke="#f0a400" stroke-width="4"/><circle cx="50" cy="42" r="4.5" fill="#f0a400"/></svg></div><div class="mq-label">Ultra Noche</div></div>
+
+        <!-- set duplicado para el loop continuo -->
+        <div class="mq-card"><div class="mq-art" style="background:#f0a400;"><svg viewBox="0 0 100 100"><circle cx="50" cy="42" r="34" fill="#fff9ec"/><rect x="16" y="34" width="68" height="10" fill="#17140f"/><circle cx="50" cy="42" r="12" fill="#fff9ec" stroke="#17140f" stroke-width="4"/><circle cx="50" cy="42" r="4.5" fill="#c1272d"/><path d="M50 8 L58 34 L50 34 Z" fill="#17140f"/></svg></div><div class="mq-label">#025 Ratón Eléctrico</div></div>
+
+        <div class="mq-card"><div class="mq-art" style="background:#e46a2e;"><svg viewBox="0 0 100 100"><circle cx="50" cy="42" r="34" fill="#fff2e6"/><rect x="16" y="34" width="68" height="10" fill="#17140f"/><circle cx="50" cy="42" r="12" fill="#fff2e6" stroke="#17140f" stroke-width="4"/><circle cx="50" cy="42" r="4.5" fill="#c1272d"/><path d="M50 6 C58 20 60 30 50 34 C40 30 42 20 50 6 Z" fill="#17140f"/></svg></div><div class="mq-label">#004 Lagartija de Fuego</div></div>
+
+        <div class="mq-card"><div class="mq-art" style="background:#3f7fb5;"><svg viewBox="0 0 100 100"><circle cx="50" cy="42" r="34" fill="#eaf5ff"/><rect x="16" y="34" width="68" height="10" fill="#17140f"/><circle cx="50" cy="42" r="12" fill="#eaf5ff" stroke="#17140f" stroke-width="4"/><circle cx="50" cy="42" r="4.5" fill="#c1272d"/><circle cx="34" cy="16" r="7" fill="#17140f"/><circle cx="66" cy="16" r="7" fill="#17140f"/></svg></div><div class="mq-label">#007 Tortuga de Agua</div></div>
+
+        <div class="mq-card"><div class="mq-art" style="background:#6f7a3d;"><svg viewBox="0 0 100 100"><circle cx="50" cy="42" r="34" fill="#f2f6e6"/><rect x="16" y="34" width="68" height="10" fill="#17140f"/><circle cx="50" cy="42" r="12" fill="#f2f6e6" stroke="#17140f" stroke-width="4"/><circle cx="50" cy="42" r="4.5" fill="#c1272d"/><ellipse cx="50" cy="10" rx="14" ry="7" fill="#17140f"/></svg></div><div class="mq-label">#001 Semilla de Planta</div></div>
+
+        <div class="mq-card"><div class="mq-art" style="background:#c1272d;"><svg viewBox="0 0 100 100"><circle cx="50" cy="42" r="34" fill="#fdf3e4"/><rect x="16" y="34" width="68" height="10" fill="#17140f"/><circle cx="50" cy="42" r="12" fill="#fdf3e4" stroke="#17140f" stroke-width="4"/><circle cx="50" cy="42" r="4.5" fill="#c1272d"/></svg></div><div class="mq-label">Clásica Lisa</div></div>
+
+        <div class="mq-card"><div class="mq-art" style="background:#2b2620;"><svg viewBox="0 0 100 100"><circle cx="50" cy="42" r="34" fill="#111827"/><rect x="16" y="34" width="68" height="10" fill="#f0a400"/><circle cx="50" cy="42" r="12" fill="#111827" stroke="#f0a400" stroke-width="4"/><circle cx="50" cy="42" r="4.5" fill="#f0a400"/></svg></div><div class="mq-label">Ultra Noche</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT / PROCESS ================= -->
+  <section class="about" id="proceso">
+    <div class="wrap section">
+      <div class="about-grid">
+        <div class="about-img">
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="300" fill="#2a2419"/>
+            <rect x="0.5" y="0.5" width="399" height="299" fill="none" stroke="#4a4230" stroke-width="1"/>
+            <circle cx="200" cy="128" r="46" fill="none" stroke="#5a5238" stroke-width="2"/>
+            <circle cx="200" cy="128" r="12" fill="#5a5238"/>
+            <path d="M154 128 a46 46 0 0 1 92 0" fill="none" stroke="#5a5238" stroke-width="2"/>
+            <text x="200" y="216" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#8a8168" letter-spacing="1">FOTO DEL TALLER — PRÓXIMAMENTE</text>
+          </svg>
+        </div>
+        <div class="about-copy">
+          <div class="eyebrow">Quiénes somos</div>
+          <h2 style="font-family:'Fraunces',serif; font-weight:700; font-size:clamp(26px,3vw,34px); margin-bottom:18px;">Diseño, impresión y pintura, todo en un mismo lugar</h2>
+          <p>Dimentoy diseña, imprime y pinta cada pieza a pedido en Areguá, Paraguay. Todos los modelos del catálogo son diseños propios — no usamos archivos de terceros.</p>
+          <p>Además de figuras inspiradas en Pokémon, trabajamos estatuillas de colección y piezas personalizadas para cosplayers y proyectos personales, impresas en formatos más grandes.</p>
+        </div>
+      </div>
+
+      <div class="process">
+        <div class="step">
+          <span class="stage">01 — Impresión</span>
+          <h3>Se imprime en capas</h3>
+          <p>Cada pieza se modela y se imprime en PLA, capa por capa, sobre pedido. Nada se produce hasta que hay un pedido confirmado.</p>
+        </div>
+        <div class="step">
+          <span class="stage">02 — Acabado</span>
+          <h3>Se lija y se pinta</h3>
+          <p>Se remueven las líneas de capa, se lija la superficie y se pinta a mano con acrílicos, color por color.</p>
+        </div>
+        <div class="step">
+          <span class="stage">03 — Entrega</span>
+          <h3>Se empaca y se envía</h3>
+          <p>Retiro en Areguá o envío a todo Paraguay por encomienda. Coordinamos todo por Instagram.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CATALOG ================= -->
+  <section class="wrap section" id="catalogo">
+    <div class="section-head">
+      <div class="eyebrow">Catálogo</div>
+      <h2>Modelos disponibles</h2>
+      <p>Estos son los diseños base. Todos se pueden personalizar en color de tapa o detalles — consultá disponibilidad por Instagram antes de pagar.</p>
+    </div>
+
+    <div class="cat-grid">
+
+      <div class="card" data-href="producto.html?id=raton-electrico">
+        <div class="card-art" style="background:#f0a400;">
+          <span class="tag">#025 · Eléctrico</span>
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="42" r="34" fill="#fff9ec"/><rect x="16" y="34" width="68" height="10" fill="#17140f"/><circle cx="50" cy="42" r="12" fill="#fff9ec" stroke="#17140f" stroke-width="4"/><circle cx="50" cy="42" r="4.5" fill="#c1272d"/><path d="M50 8 L58 34 L50 34 Z" fill="#17140f"/></svg>
+        </div>
+        <div class="card-body">
+          <h3><span data-product="singularCap">Pokébola</span> Ratón Eléctrico</h3>
+          <p class="desc">Orejas negras, mejillas rojas pintadas a mano. El modelo más pedido.</p>
+          <div class="card-foot">
+            <span class="price">120.000 Gs</span>
+            <a class="order-link" href="https://www.instagram.com/dimentoy/" target="_blank" rel="noopener">Pedir →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-href="producto.html?id=lagartija-fuego">
+        <div class="card-art" style="background:#e46a2e;">
+          <span class="tag">#004 · Fuego</span>
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="42" r="34" fill="#fff2e6"/><rect x="16" y="34" width="68" height="10" fill="#17140f"/><circle cx="50" cy="42" r="12" fill="#fff2e6" stroke="#17140f" stroke-width="4"/><circle cx="50" cy="42" r="4.5" fill="#c1272d"/><path d="M50 6 C58 20 60 30 50 34 C40 30 42 20 50 6 Z" fill="#17140f"/></svg>
+        </div>
+        <div class="card-body">
+          <h3><span data-product="singularCap">Pokébola</span> Lagartija de Fuego</h3>
+          <p class="desc">Cola con degradé pintado a mano, base texturizada.</p>
+          <div class="card-foot">
+            <span class="price">120.000 Gs</span>
+            <a class="order-link" href="https://www.instagram.com/dimentoy/" target="_blank" rel="noopener">Pedir →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-href="producto.html?id=tortuga-agua">
+        <div class="card-art" style="background:#3f7fb5;">
+          <span class="tag">#007 · Agua</span>
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="42" r="34" fill="#eaf5ff"/><rect x="16" y="34" width="68" height="10" fill="#17140f"/><circle cx="50" cy="42" r="12" fill="#eaf5ff" stroke="#17140f" stroke-width="4"/><circle cx="50" cy="42" r="4.5" fill="#c1272d"/><circle cx="34" cy="16" r="7" fill="#17140f"/><circle cx="66" cy="16" r="7" fill="#17140f"/></svg>
+        </div>
+        <div class="card-body">
+          <h3><span data-product="singularCap">Pokébola</span> Tortuga de Agua</h3>
+          <p class="desc">Caparazón con relieve impreso, acabado satinado.</p>
+          <div class="card-foot">
+            <span class="price">120.000 Gs</span>
+            <a class="order-link" href="https://www.instagram.com/dimentoy/" target="_blank" rel="noopener">Pedir →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-href="producto.html?id=semilla-planta">
+        <div class="card-art" style="background:#6f7a3d;">
+          <span class="tag">#001 · Planta</span>
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="42" r="34" fill="#f2f6e6"/><rect x="16" y="34" width="68" height="10" fill="#17140f"/><circle cx="50" cy="42" r="12" fill="#f2f6e6" stroke="#17140f" stroke-width="4"/><circle cx="50" cy="42" r="4.5" fill="#c1272d"/><ellipse cx="50" cy="10" rx="14" ry="7" fill="#17140f"/></svg>
+        </div>
+        <div class="card-body">
+          <h3><span data-product="singularCap">Pokébola</span> Semilla de Planta</h3>
+          <p class="desc">Bulbo trasero desmontable, pintado en dos tonos de verde.</p>
+          <div class="card-foot">
+            <span class="price">120.000 Gs</span>
+            <a class="order-link" href="https://www.instagram.com/dimentoy/" target="_blank" rel="noopener">Pedir →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-href="producto.html?id=clasica-lisa">
+        <div class="card-art" style="background:#c1272d;">
+          <span class="tag">edición clásica</span>
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="42" r="34" fill="#fdf3e4"/><rect x="16" y="34" width="68" height="10" fill="#17140f"/><circle cx="50" cy="42" r="12" fill="#fdf3e4" stroke="#17140f" stroke-width="4"/><circle cx="50" cy="42" r="4.5" fill="#c1272d"/></svg>
+        </div>
+        <div class="card-body">
+          <h3><span data-product="singularCap">Pokébola</span> Clásica Lisa</h3>
+          <p class="desc">Sin personaje, solo la bola pintada. Ideal para grabar iniciales.</p>
+          <div class="card-foot">
+            <span class="price">85.000 Gs</span>
+            <a class="order-link" href="https://www.instagram.com/dimentoy/" target="_blank" rel="noopener">Pedir →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-href="producto.html?id=ultra-noche">
+        <div class="card-art" style="background:#2b2620;">
+          <span class="tag">edición noche</span>
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="42" r="34" fill="#111827"/><rect x="16" y="34" width="68" height="10" fill="#f0a400"/><circle cx="50" cy="42" r="12" fill="#111827" stroke="#f0a400" stroke-width="4"/><circle cx="50" cy="42" r="4.5" fill="#f0a400"/></svg>
+        </div>
+        <div class="card-body">
+          <h3><span data-product="singularCap">Pokébola</span> Ultra Noche</h3>
+          <p class="desc">Variante en negro mate con línea central dorada.</p>
+          <div class="card-foot">
+            <span class="price">130.000 Gs</span>
+            <a class="order-link" href="https://www.instagram.com/dimentoy/" target="_blank" rel="noopener">Pedir →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-href="producto.html?id=personaje-eleccion">
+        <div class="card-art" style="background:#e8c7d8;">
+          <span class="tag">personalizada</span>
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="42" r="34" fill="#fff5fa"/><rect x="16" y="34" width="68" height="10" fill="#17140f"/><circle cx="50" cy="42" r="12" fill="#fff5fa" stroke="#17140f" stroke-width="4"/><circle cx="50" cy="42" r="4.5" fill="#c1272d"/></svg>
+        </div>
+        <div class="card-body">
+          <h3>Base + Personaje a elección</h3>
+          <p class="desc">Vos elegís qué figura va arriba. Sujeto a diseño disponible.</p>
+          <div class="card-foot">
+            <span class="price">desde 120.000 Gs</span>
+            <a class="order-link" href="https://www.instagram.com/dimentoy/" target="_blank" rel="noopener">Pedir →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-href="producto.html?id=mini-llavero">
+        <div class="card-art" style="background:#8a8f98;">
+          <span class="tag">llavero</span>
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="46" r="28" fill="#f4f4f4"/><rect x="24" y="40" width="52" height="8" fill="#17140f"/><circle cx="50" cy="46" r="9" fill="#f4f4f4" stroke="#17140f" stroke-width="3"/><circle cx="50" cy="18" r="7" fill="none" stroke="#8a8f98" stroke-width="4"/></svg>
+        </div>
+        <div class="card-body">
+          <h3>Mini <span data-product="singular">pokébola</span> Llavero</h3>
+          <p class="desc">Versión chica con argolla, sin personaje. Buena para regalo.</p>
+          <div class="card-foot">
+            <span class="price">45.000 Gs</span>
+            <a class="order-link" href="https://www.instagram.com/dimentoy/" target="_blank" rel="noopener">Pedir →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="cat-note">Los diseños de personajes son piezas artesanales de fan-art, no productos oficiales con licencia. Los precios y modelos disponibles pueden variar — confirmá siempre por Instagram antes de reservar.</p>
+  </section>
+
+  <!-- ================= HOW TO ORDER ================= -->
+  <section class="wrap section" id="pedir">
+    <div class="section-head">
+      <div class="eyebrow">Cómo pedir</div>
+      <h2>De la impresora a tu casa</h2>
+      <p>No hay carrito de compras — todo el pedido se coordina por Instagram para poder confirmar stock y personalización.</p>
+    </div>
+
+    <div class="order-steps">
+      <div class="order-step">
+        <h4>Escribinos por DM</h4>
+        <p>Mandanos mensaje a @dimentoy con el modelo que te gustó.</p>
+      </div>
+      <div class="order-step">
+        <h4>Confirmamos detalle</h4>
+        <p>Te decimos disponibilidad y tiempo estimado — alrededor de 7 días desde la confirmación.</p>
+      </div>
+      <div class="order-step">
+        <h4>Coordinamos pago y entrega</h4>
+        <p>Retiro en Areguá o envío a todo Paraguay. El costo de envío varía según la distancia.</p>
+      </div>
+      <div class="order-step">
+        <h4>Recibís tu pieza</h4>
+        <p>Cada figura sale revisada antes de salir del taller.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="wrap" style="padding-bottom:96px;">
+    <div class="cta-strip">
+      <h2>¿Viste un modelo que te gustó? Escribinos y coordinamos todo por ahí.</h2>
+      <a class="btn btn-primary" href="https://www.instagram.com/dimentoy/" target="_blank" rel="noopener">Ir a @dimentoy en Instagram →</a>
+    </div>
+  </section>
+  <!-- ================= FAQ ================= -->
+  <section class="wrap section" id="faq">
+    <div class="section-head">
+      <div class="eyebrow">Preguntas frecuentes</div>
+      <h2>Antes de escribirnos</h2>
+    </div>
+
+    <div class="faq">
+      <details open>
+        <summary><span class="q">¿Las <span data-product="plural">pokébolas</span> se pueden abrir?</span><span class="plus">+</span></summary>
+        <p>No, son piezas decorativas — no tienen bisagra ni mecanismo, están pensadas para exhibir, no para abrirse como la de la caricatura.</p>
+      </details>
+      <details>
+        <summary><span class="q">¿Hasta dónde envían?</span><span class="plus">+</span></summary>
+        <p>Enviamos a todo Paraguay. El costo de envío aumenta cuanto más lejos de Areguá esté el destino. También podés pasar a retirar tu pedido directamente en el taller.</p>
+      </details>
+      <details>
+        <summary><span class="q">¿Cómo es el proceso de compra?</span><span class="plus">+</span></summary>
+        <p>Primero elegís un modelo del catálogo y coordinás por Instagram. Desde la confirmación, el pedido se entrega en alrededor de 7 días.</p>
+      </details>
+      <details>
+        <summary><span class="q">¿Solo hacen <span data-product="plural">pokébolas</span>?</span><span class="plus">+</span></summary>
+        <p>No, las <span data-product="plural">pokébolas</span> son solo uno de los productos que hacemos. También producimos estatuillas de colección y piezas personalizadas para cosplayers o proyectos personales.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer id="contacto">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Dimentoy</h4>
+        <p style="color:var(--ink); max-width:32ch;">Figuras coleccionables impresas en 3D y pintadas a mano, hechas a pedido en Areguá, Paraguay.</p>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <a href="https://www.instagram.com/dimentoy/" target="_blank" rel="noopener">Instagram — @dimentoy</a>
+        <a href="tel:+595986354658">0986 354 658</a>
+        <a href="#catalogo">Ver catálogo</a>
+        <a href="#faq">Preguntas frecuentes</a>
+      </div>
+      <div>
+        <h4>Ubicación</h4>
+        <p>Areguá, Central, Paraguay</p>
+        <p>Envíos a todo el país · retiro en el taller</p>
+      </div>
+      <div>
+        <h4>Métodos de pago</h4>
+        <div class="pay-list">
+          <span class="pay-pill">Mastercard</span>
+          <span class="pay-pill">Transferencia</span>
+          <span class="pay-pill">Efectivo</span>
+          <span class="pay-pill">Western Union</span>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Dimentoy — Taller artesanal de impresión 3D</span>
+      <span>Fan-art no oficial · No afiliado a Nintendo / Game Freak / The Pokémon Company</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---- Nombre del producto: cambiá esto acá y se actualiza en toda la página ----
+  const PRODUCT = {
+    singular: "pokébola",
+    singularCap: "Pokébola",
+    plural: "pokébolas",
+    pluralCap: "Pokébolas"
+  };
+  document.querySelectorAll('[data-product]').forEach(el => {
+    const key = el.getAttribute('data-product');
+    if (PRODUCT[key]) el.textContent = PRODUCT[key];
+  });
+
+  // ---- Las tarjetas del catálogo llevan a su página de producto ----
+  document.querySelectorAll('.card[data-href]').forEach(card => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('.order-link')) return; // "Pedir" sigue yendo directo a Instagram
+      window.location.href = card.getAttribute('data-href');
+    });
+  });
+</script>
+</body>
+</html>
